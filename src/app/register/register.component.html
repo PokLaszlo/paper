@@ -1,0 +1,36 @@
+<p>register works!</p>
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+    <div class="input mb-1">
+        <label for="user" class="form-label">Felhasználói név</label>
+        <input type="text" class="form-control" id="user" formControlName="username">
+    </div>
+    <div class="input mb-1">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="text" class="form-control" id="email" formControlName="email">
+    </div>
+    <div class="input mb-1">
+        <label for="pass" class="form-label">Jelszó</label>
+        <div class="password-container">
+            <input [type]="showpassword ? 'text' : 'password'" formControlName="password"
+                class="password-input form-control">
+            <button type="button" (click)="showpassword = !showpassword" class="toggle-button">
+                {{ showpassword ? '🙈' : '👁️' }}
+            </button>
+        </div>
+    </div>
+    <div class="input mb-1">
+        <label for="repass" class="form-label">Jelszó megerősítése</label>
+        <div class="password-container">
+            <input [type]="showpassword_confirm?'text':'password'" class="form-control password-input" id="repass"
+                formControlName="password_confirmed">
+            <button type="button" (click)="showpassword_confirm=!showpassword_confirm" class="toggle-button">
+                {{showpassword_confirm? '🙈' : '👁️'}}
+            </button>
+        </div>
+
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary mt-3" (submit)="register()"
+            [disabled]="registerForm.invalid">Regisztrálás</button>
+    </div>
+</form>
